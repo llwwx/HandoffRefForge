@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "required_slots": 1,
+    "resolved": 0,
+    "violations": 1
+  },
+  "details": {
+    "resolved": [],
+    "violations": [
+      {
+        "slot": "eval",
+        "artifact": "result",
+        "reason": "producer_not_complete"
+      }
+    ]
+  }
+}

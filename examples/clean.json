@@ -1,0 +1,29 @@
+{
+  "runs": [
+    {
+      "id": "r",
+      "status": "completed"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "result",
+      "kind": "metrics",
+      "version": "v1",
+      "run": "r"
+    }
+  ],
+  "required": [
+    {
+      "slot": "eval",
+      "kind": "metrics"
+    }
+  ],
+  "bindings": [
+    {
+      "slot": "eval",
+      "artifact": "result",
+      "version": "v1"
+    }
+  ]
+}
