@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="HandoffRefForge · Validate a machine-readable handoff against declared artifact producers." width="100%">
+<img src="assets/banner.svg" alt="HandoffRefForge · Two version-one artifacts are resolved to different runs" width="100%">
 
-**Validate a machine-readable handoff against declared artifact producers.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+**Verify artifact handoffs so the reported scores and model weights come from the intended training run.**
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/HandoffRefForge/actions/workflows/ci.yml)
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+A matching version string does not identify the training run. Before publishing scores alongside a checkpoint, compare the producer attached to each slot.
 
 ## One minute · Are the scores for these weights?
 
@@ -30,13 +30,17 @@ python handoffrefforge.py examples/mixed_producers.json --json
 
 A group needs at least two distinct required slots. Resolved slots must agree on the producer even if their artifact kinds differ. To pin one slot, set `producer` in its `required` entry. Unresolved bindings keep their individual errors. The `resolved` count describes individual bindings and can stay high when a group fails. These checks rely on declared provenance.
 
+<img src="assets/demo.svg" alt="mixed_producers.json · HandoffRefForge terminal output and exit 1" width="100%">
+
 ## Why HandoffRefForge?
 
 - A run is still active.
 - A binding names an old version.
 - A metrics slot receives the wrong artifact type.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · resolved" width="100%">
+<img src="assets/concept.svg" alt="Two version-one artifacts are resolved to different runs" width="100%">
+
+The metrics reference `m` resolves to `train-1`. The model reference `w` resolves to `train-2`. **Both slots resolve**, but the `same_run` condition fails.
 
 ## Quick start
 
@@ -53,8 +57,6 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 ```bash
 handoffrefforge examples/flagged.json
 ```
-
-<img src="assets/demo.svg" alt="HandoffRefForge terminal output for both fixtures, exit codes 0 and 1" width="100%">
 
 ## How it works
 
@@ -140,6 +142,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Only the supplied manifest and run statuses are checked. This audit neither verifies file contents, hashes or evidence authenticity nor executes or sends the handoff.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

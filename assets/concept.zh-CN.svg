@@ -1,38 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="zh-CN">
-<title>HandoffRefForge · 上游尚未完成。</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">上游尚未完成。</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">用两份输入文件对照同一组报告字段。</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">resolved</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="191" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">violations</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">required_slots</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="289" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">resolved</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">violations</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="240" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">required_slots</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="289" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">两个 v1 制品分别解析到不同的生产任务</title>
+<desc id="desc">指标引用 'm' 来自 'train-1'，模型引用 'w' 来自 'train-2'。两个槽位都能解析，但未满足 'same_run' 同源条件。</desc>
+<rect x="0" y="0" width="960" height="352" rx="0" fill="#f6f9fc"/>
+<text x="40" y="49" font-size="28" fill="#112435" font-weight="700">沿引用追溯来源</text>
+<text x="918" y="49" font-size="18" fill="#164c7b" font-weight="600" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">same_run</text>
+<text x="145" y="106" font-size="19" fill="#164c7b" font-weight="600" text-anchor="middle">槽位</text>
+<text x="478" y="106" font-size="19" fill="#164c7b" font-weight="600" text-anchor="middle">制品</text>
+<text x="811" y="106" font-size="19" fill="#164c7b" font-weight="600" text-anchor="middle">生产任务</text>
+<rect x="40" y="144" width="213" height="66" rx="7" fill="#e4edf5"/>
+<text x="146" y="184" font-size="22" fill="#112435" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">scores</text>
+<path d="M266 177L348 177" fill="none" stroke="#164c7b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M340 183L348 177L340 171" fill="none" stroke="#164c7b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="366" y="144" width="223" height="66" rx="7" fill="none" stroke="#96acbe" stroke-width="1.5"/>
+<text x="477" y="184" font-size="21" fill="#112435" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">m @ v1</text>
+<path d="M603 177L686 177" fill="none" stroke="#164c7b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M678 183L686 177L678 171" fill="none" stroke="#164c7b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="702" y="144" width="218" height="66" rx="7" fill="#9fd7ff"/>
+<text x="811" y="184" font-size="22" fill="#112435" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">train-1</text>
+<rect x="40" y="245" width="213" height="66" rx="7" fill="#e4edf5"/>
+<text x="146" y="285" font-size="22" fill="#112435" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">weights</text>
+<path d="M266 278L348 278" fill="none" stroke="#164c7b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M340 284L348 278L340 272" fill="none" stroke="#164c7b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="366" y="245" width="223" height="66" rx="7" fill="none" stroke="#96acbe" stroke-width="1.5"/>
+<text x="477" y="285" font-size="21" fill="#112435" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">w @ v1</text>
+<path d="M603 278L686 278" fill="none" stroke="#164c7b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M678 284L686 278L678 272" fill="none" stroke="#164c7b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="702" y="245" width="218" height="66" rx="7" fill="#fca786"/>
+<text x="811" y="285" font-size="22" fill="#112435" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">train-2</text>
 </svg>

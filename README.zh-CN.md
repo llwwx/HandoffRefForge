@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="HandoffRefForge · 任务交接中的来源运行完成状态、版本与产物类型引用契约" width="100%">
+<img src="assets/banner.zh-CN.svg" alt="HandoffRefForge · 两个 v1 制品分别解析到不同的生产任务" width="100%">
 
-**任务交接中的来源运行完成状态、版本与产物类型引用契约**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+**核对制品交接中的运行来源，确保指标与模型权重来自指定训练任务。**
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/HandoffRefForge/actions/workflows/ci.yml)
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+相同的版本号无法确定训练来源。将指标和检查点一并交付前，先核对各个槽位绑定的生产任务。
 
 ## 一分钟上手 · 指标对应的真是这份权重吗
 
@@ -30,13 +30,17 @@ python handoffrefforge.py examples/mixed_producers.json --json
 
 每组至少包含两个不同的必需槽位。已解析槽位即使产物类型不同，也须来自同一运行。要锁定单个槽位，可在其 `required` 记录中填写 `producer`。无法解析的绑定仍保留各自的错误。`resolved` 只统计单项成功数，因此组检查失败时仍可能很高。核验依据是声明的来源信息。
 
+<img src="assets/demo.zh-CN.svg" alt="mixed_producers.json 的终端结果及退出码 1" width="100%">
+
 ## 为什么用 HandoffRefForge
 
 - 上游尚未完成。
 - 绑定指向旧版本。
 - 指标槽收到错误类型的产物。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · resolved" width="100%">
+<img src="assets/concept.zh-CN.svg" alt="两个 v1 制品分别解析到不同的生产任务" width="100%">
+
+指标引用 `m` 来自 `train-1`，模型引用 `w` 来自 `train-2`。**两个槽位都能解析**，但未满足 `same_run` 同源条件。
 
 ## 快速开始
 
@@ -53,8 +57,6 @@ handoffrefforge examples/clean.json --json
 ```bash
 handoffrefforge examples/flagged.json
 ```
-
-<img src="assets/demo.zh-CN.svg" alt="HandoffRefForge 两组示例的终端输出及退出码 0 和 1" width="100%">
 
 ## 工作原理
 
@@ -140,6 +142,8 @@ handoffrefforge [-h] [--version] [--json] input
 仅核对所给清单和运行状态，不验证文件内容、哈希值或证据真实性，也不会执行或发送交接任务。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 
