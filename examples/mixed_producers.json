@@ -1,0 +1,54 @@
+{
+  "runs": [
+    {
+      "id": "train-1",
+      "status": "completed"
+    },
+    {
+      "id": "train-2",
+      "status": "completed"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "m",
+      "version": "v1",
+      "kind": "metrics",
+      "run": "train-1"
+    },
+    {
+      "id": "w",
+      "version": "v1",
+      "kind": "model",
+      "run": "train-2"
+    }
+  ],
+  "required": [
+    {
+      "slot": "scores",
+      "kind": "metrics"
+    },
+    {
+      "slot": "weights",
+      "kind": "model"
+    }
+  ],
+  "bindings": [
+    {
+      "slot": "scores",
+      "artifact": "m",
+      "version": "v1"
+    },
+    {
+      "slot": "weights",
+      "artifact": "w",
+      "version": "v1"
+    }
+  ],
+  "same_run": [
+    [
+      "scores",
+      "weights"
+    ]
+  ]
+}

@@ -12,6 +12,24 @@
 
 </div>
 
+## One minute · Are the scores for these weights?
+
+Two completed runs each supplied a valid v1 artifact. Add `"same_run":[["scores","weights"]]` to reject a metrics file paired with another run’s model.
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python handoffrefforge.py examples/mixed_producers.json --json
+```
+
+[Input](examples/mixed_producers.json) · [Full report](examples/mixed_producers.report.json) · Exit `1` · `details.violations`
+
+```json
+[{"reason": "mixed_producers", "slot_runs": {"scores": "train-1", "weights": "train-2"}}]
+```
+
+A group needs at least two distinct required slots. Resolved slots must agree on the producer even if their artifact kinds differ. To pin one slot, set `producer` in its `required` entry. Unresolved bindings keep their individual errors. The `resolved` count describes individual bindings and can stay high when a group fails. These checks rely on declared provenance.
+
 ## Why HandoffRefForge?
 
 - A run is still active.

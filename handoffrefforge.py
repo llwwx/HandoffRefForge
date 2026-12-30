@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Validate a machine-readable handoff against declared artifact producers."""
 
 from __future__ import annotations
 
@@ -51,6 +51,29 @@ PROJECT = "HandoffRefForge"
 TAGLINE = "Validate a machine-readable handoff against declared artifact producers."
 
 
+def _producer_checks(groups, required, resolved):
+    """Compare resolved slots, leaving missing-binding errors to the resolver."""
+    if not isinstance(groups, list):
+        raise ValueError("same_run must be an array of slot lists")
+    owners = {item["slot"]: item["run"] for item in resolved}
+    seen = set()
+    for slots in groups:
+        if (
+            not isinstance(slots, list)
+            or len(slots) < 2
+            or any(not isinstance(s, str) or s not in required for s in slots)
+            or len(set(slots)) != len(slots)
+        ):
+            raise ValueError("same_run requires distinct declared slots")
+        key = tuple(sorted(slots))
+        if key in seen:
+            raise ValueError("duplicate same_run group")
+        seen.add(key)
+        runs = {slot: owners[slot] for slot in key if slot in owners}
+        if len(set(runs.values())) > 1:
+            yield {"reason": "mixed_producers", "slot_runs": runs}
+
+
 def analyze(data, base_dir):
     def string(x):
         if not isinstance(x, str) or not x:
@@ -82,6 +105,7 @@ def analyze(data, base_dir):
     resolved = []
     for k, r in sorted(req.items()):
         kind = string(r["kind"])
+        producer = string(r["producer"]) if "producer" in r else None
         if k not in bound:
             errors.append({"slot": k, "reason": "unbound"})
             continue
@@ -99,14 +123,19 @@ def analyze(data, base_dir):
             reason = "unknown_producer"
         elif runs[a["run"]]["status"] != "completed":
             reason = "producer_not_complete"
+        elif producer is not None and producer != a["run"]:
+            reason = "producer_mismatch"
         else:
             reason = None
         if reason:
             errors.append({"slot": k, "artifact": aid, "reason": reason})
+            if reason == "producer_mismatch":
+                errors[-1].update(expected_run=producer, actual_run=a["run"])
         else:
             resolved.append({"slot": k, "artifact": aid, "version": v, "run": a["run"]})
     for k in sorted(bound.keys() - req.keys()):
         errors.append({"slot": k, "reason": "unexpected_binding"})
+    errors.extend(_producer_checks(data.get("same_run", []), req, resolved))
     return report(
         not errors,
         {"required_slots": len(req), "resolved": len(resolved), "violations": len(errors)},
@@ -130,7 +159,7 @@ def main(argv=None):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OverflowError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

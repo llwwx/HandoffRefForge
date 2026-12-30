@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "required_slots": 2,
+    "resolved": 2,
+    "violations": 1
+  },
+  "details": {
+    "resolved": [
+      {
+        "slot": "scores",
+        "artifact": "m",
+        "version": "v1",
+        "run": "train-1"
+      },
+      {
+        "slot": "weights",
+        "artifact": "w",
+        "version": "v1",
+        "run": "train-2"
+      }
+    ],
+    "violations": [
+      {
+        "reason": "mixed_producers",
+        "slot_runs": {
+          "scores": "train-1",
+          "weights": "train-2"
+        }
+      }
+    ]
+  }
+}

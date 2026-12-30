@@ -12,6 +12,24 @@
 
 </div>
 
+## 一分钟上手 · 指标对应的真是这份权重吗
+
+两次已完成的运行各自提供了有效的 v1 产物。增加 `"same_run":[["scores","weights"]]`，即可发现指标文件与模型权重来自不同运行。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python handoffrefforge.py examples/mixed_producers.json --json
+```
+
+[完整输入](examples/mixed_producers.json) · [完整报告](examples/mixed_producers.report.json) · 退出码 `1` · `details.violations`
+
+```json
+[{"reason": "mixed_producers", "slot_runs": {"scores": "train-1", "weights": "train-2"}}]
+```
+
+每组至少包含两个不同的必需槽位。已解析槽位即使产物类型不同，也须来自同一运行。要锁定单个槽位，可在其 `required` 记录中填写 `producer`。无法解析的绑定仍保留各自的错误。`resolved` 只统计单项成功数，因此组检查失败时仍可能很高。核验依据是声明的来源信息。
+
 ## 为什么用 HandoffRefForge
 
 - 上游尚未完成。
