@@ -58,7 +58,7 @@ handoffrefforge examples/flagged.json
 
 ## 工作原理
 
-runs 声明状态，artifacts 声明 id、version、kind 和来源 run。按 required 中的 slot 与 kind 核对 bindings，并追溯生产任务。
+每个必需槽位必须恰好对应一件产物。先核对 ID、版本是否完全一致及类型是否符合要求，再确认生产任务存在且状态为 `completed`。缺失或多余的槽位、不兼容的产物、无法解析的生产任务都列为违规。
 
 ## 集成示例
 
@@ -100,7 +100,7 @@ handoffrefforge examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`runs` 每项给出 `id` 和 `status`（`completed`、`failed` 或 `running`）。`artifacts` 每项给出 `id`、`version`、`kind` 和 `run`。`required` 至少列出一组 `slot` 和 `kind`。`bindings` 每项给出 `slot`、`artifact` 和 `version`。字段使用非空字符串。同一列表内的 ID 或槽位重复属于输入错误。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -137,7 +137,7 @@ handoffrefforge [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-检查依据为清单元数据，不读取产物内容。
+仅核对所给清单和运行状态，不验证文件内容、哈希值或证据真实性，也不会执行或发送交接任务。
 
 ## 开发验证
 

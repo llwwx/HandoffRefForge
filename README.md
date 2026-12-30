@@ -58,7 +58,7 @@ handoffrefforge examples/flagged.json
 
 ## How it works
 
-Resolve output references by exact artifact ID, expected version, producer run and type. Ensure each referenced producer run completed and each required slot is filled exactly once. Report unresolved or incompatible slots, not filesystem checks.
+Resolve each required slot to exactly one artifact. Check the ID, exact version and requested kind, then verify that its producer exists with status `completed`. Missing and unexpected slots, incompatible artifacts and unresolved producers appear as violations.
 
 ## Integration
 
@@ -100,7 +100,7 @@ handoffrefforge examples/clean.json --json > report.json
 
 ## Input and output
 
-runs [{id,status completed/failed/running}], artifacts [{id,version,kind,run}], required [{slot,kind}], bindings [{slot,artifact,version}]. All identifiers nonempty strings. Artifact IDs unique in manifest.
+Entries in `runs` have `id` and `status` (`completed`, `failed` or `running`). Each `artifacts` entry gives `id`, `version`, `kind` and `run`. List at least one `slot` and `kind` in `required`. Each `bindings` entry gives `slot`, `artifact` and `version`. Use nonempty strings. Duplicate IDs or slots within a list are invalid input.
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 
@@ -137,7 +137,7 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Checks only the supplied manifest and producer status; does not verify bytes, evidence truth or file hash. The handoff is not executed or sent.
+Only the supplied manifest and run statuses are checked. This audit neither verifies file contents, hashes or evidence authenticity nor executes or sends the handoff.
 
 ## Development
 
